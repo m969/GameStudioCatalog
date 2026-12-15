@@ -11,15 +11,15 @@ GameStudio 生态的**工具与依赖索引**：这里只放一张表，不放�
 
 ## 目录
 
-| 名称 | 类型 | 用途 | 适合做 | 仓库地址 | 许可 |
-|------|------|------|--------|----------|------|
-| **FairyGUI Editor** | 工具 | 可视化 UI 编辑器：拖拽排版、组件化、动效，导出 `.fui` 包给各平台运行时 | 背包 / 商店 / 技能面板这类复杂界面；不想手写 DOM 与布局 | <https://www.fairygui.com/> | 免费闭源（无源码仓库） |
-| **FairyGUI-unity** | 库 | FairyGUI 的 Unity 运行时（解析 `.fui` 包、构建 UI 树） | Unity 工程的 UI 层；也可作为「`.fui` 该怎么解析」的参考实现 | <https://github.com/fairygui/FairyGUI-unity> | MIT |
-| **FairyGUI-pixi** | 库 | FairyGUI 的 PixiJS 运行时（Web 2D） | Web 2D 项目直接接 FairyGUI；Three.js 项目想接的话，这是最接近的适配参照 | <https://github.com/fairygui/FairyGUI-pixi> | MIT |
-| **SkillFlow** | 库 | 技能 / 战斗流程解释器：技能写成可序列化的节点图，无状态 tick 推进；不读系统时钟，零第三方依赖 | 技能系统、连招、buff 流程、CD、事件等待（WaitEvent / Timeout / CancelScope） | <https://github.com/m969/SkillFlow> | 见仓库 |
-| **VFXTweens** | 库 | 代码 + 缓动组合的特效模板库；Unity 编辑器调参 → 导出 JSON → Three.js 运行时播放 | 冲击环、地面波纹、弧形斩击这类程序化特效 | <https://github.com/m969/VFXTweens> | 见仓库 |
-| **SkillPlayground** | 演示 | 技能特效实验场：一组可运行的 demo 项目，含 17 个技能模板 | 抄视觉与手感；看「一个技能从头到尾长什么样」 | <https://github.com/m969/SkillPlayground> | 见仓库 |
-| **Pixel VFX Codex** | 库 | 138 个像素风特效定义 + 零依赖软件光栅化引擎（3D / 2.5D / 2D 三相机）；可调参、导出 sprite sheet，并复制 Canvas / Three.js / Godot / Unity 的复刻 prompt | 做像素风技能特效时参考视觉、时间轴、色阶与命中反馈；直接借鉴 `engine/pxfx.js` 渲染器与 `fx/*.js` 定义 | <https://github.com/888wing/pixel-vfx-codex> | MIT |
+| 名称 | 类型 | 用途 | 适合做 |
+|------|------|------|--------|
+| [**FairyGUI Editor**](https://www.fairygui.com/) | 工具 | 可视化 UI 编辑器：拖拽排版、组件化、动效，导出 `.fui` 包给各平台运行时 | 背包 / 商店 / 技能面板这类复杂界面；不想手写 DOM 与布局 |
+| [**FairyGUI-unity**](https://github.com/fairygui/FairyGUI-unity) | 库 | FairyGUI 的 Unity 运行时（解析 `.fui` 包、构建 UI 树） | Unity 工程的 UI 层；也可作为「`.fui` 该怎么解析」的参考实现 |
+| [**FairyGUI-pixi**](https://github.com/fairygui/FairyGUI-pixi) | 库 | FairyGUI 的 PixiJS 运行时（Web 2D） | Web 2D 项目直接接 FairyGUI；Three.js 项目想接的话，这是最接近的适配参照 |
+| [**SkillFlow**](https://github.com/m969/SkillFlow) | 库 | 技能 / 战斗流程解释器：技能写成可序列化的节点图，无状态 tick 推进；不读系统时钟，零第三方依赖 | 技能系统、连招、buff 流程、CD、事件等待（WaitEvent / Timeout / CancelScope） |
+| [**VFXTweens**](https://github.com/m969/VFXTweens) | 库 | 代码 + 缓动组合的特效模板库；Unity 编辑器调参 → 导出 JSON → Three.js 运行时播放 | 冲击环、地面波纹、弧形斩击这类程序化特效 |
+| [**SkillPlayground**](https://github.com/m969/SkillPlayground) | 演示 | 技能特效实验场：一组可运行的 demo 项目，含 17 个技能模板 | 抄视觉与手感；看「一个技能从头到尾长什么样」 |
+| [**Pixel VFX Codex**](https://github.com/888wing/pixel-vfx-codex) | 库 | 138 个像素风特效定义 + 零依赖软件光栅化引擎（3D / 2.5D / 2D 三相机）；可调参、导出 sprite sheet，并复制 Canvas / Three.js / Godot / Unity 的复刻 prompt | 做像素风技能特效时参考视觉、时间轴、色阶与命中反馈；直接借鉴 `engine/pxfx.js` 渲染器与 `fx/*.js` 定义 |
 
 几条选型提醒（能省掉重复造轮子）：
 
@@ -50,12 +50,10 @@ GameStudio 生态的**工具与依赖索引**：这里只放一张表，不放�
 
 | 列 | 要求 |
 |----|------|
-| 名称 | 仓库或工具的正式名，加粗 |
+| 名称 | 仓库或工具的正式名，加粗并做成链接指向源仓库或官网发布页（闭源工具写官网发布页；不要写 npm / 网盘页面） |
 | 类型 | `工具`（可运行 GUI/CLI）／`库`（被引用）／`模板`（工程骨架）／`演示`（可运行示例）／`素材`（模型、贴图、音效） |
 | 用途 | 一句话说「这是什么」，不写形容词 |
 | 适合做 | 写具体场景，让人一眼判断要不要用 |
-| 仓库地址 | 源仓库链接；闭源工具写官网发布页（不要写 npm / 网盘页面） |
-| 许可 | 能写就写（MIT / Apache-2.0 / 见仓库），写不出就写「见仓库」 |
 
 加条目时注意：
 
