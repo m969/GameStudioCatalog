@@ -19,11 +19,13 @@ GameStudio 生态的**工具与依赖索引**：这里只放一张表，不放�
 | **SkillFlow** | 库 | 技能 / 战斗流程解释器：技能写成可序列化的节点图，无状态 tick 推进；不读系统时钟，零第三方依赖 | 技能系统、连招、buff 流程、CD、事件等待（WaitEvent / Timeout / CancelScope） | <https://github.com/m969/SkillFlow> | 见仓库 |
 | **VFXTweens** | 库 | 代码 + 缓动组合的特效模板库；Unity 编辑器调参 → 导出 JSON → Three.js 运行时播放 | 冲击环、地面波纹、弧形斩击这类程序化特效 | <https://github.com/m969/VFXTweens> | 见仓库 |
 | **SkillPlayground** | 演示 | 技能特效实验场：一组可运行的 demo 项目，含 17 个技能模板 | 抄视觉与手感；看「一个技能从头到尾长什么样」 | <https://github.com/m969/SkillPlayground> | 见仓库 |
+| **Pixel VFX Codex** | 库 | 138 个像素风特效定义 + 零依赖软件光栅化引擎（3D / 2.5D / 2D 三相机）；可调参、导出 sprite sheet，并复制 Canvas / Three.js / Godot / Unity 的复刻 prompt | 做像素风技能特效时参考视觉、时间轴、色阶与命中反馈；直接借鉴 `engine/pxfx.js` 渲染器与 `fx/*.js` 定义 | <https://github.com/888wing/pixel-vfx-codex> | MIT |
 
 几条选型提醒（能省掉重复造轮子）：
 
 - 要做技能 / 连招 / 流程控制 → 先看 **SkillFlow** 的节点类型，别自己写状态机。
 - 要做技能特效 → 先看 **VFXTweens** 已覆盖的范围，再决定自己画。
+- 要做像素风技能特效 → 先看 **Pixel VFX Codex** 的 138 个特效、三相机对照与各引擎 prompt。
 - 要看「一个技能完整的实现」→ **SkillPlayground** 的 `SkillDemo`。
 - 要做复杂 UI（背包、商店、技能面板）→ 用 **FairyGUI Editor** 排版导出 `.fui`，
   运行时按引擎选：Unity 用 `FairyGUI-unity`、Web 2D 用 `FairyGUI-pixi`。
@@ -76,3 +78,23 @@ README 表格      ──看──▶  Packages/README.md 的「能力速查」
 
 - 依赖方向：下游 → 本仓库 → 各自的源仓库。本仓库不认识任何下游。
 - 本仓库**不存代码副本**，所以也没有「同步上游」这件事；上游变了，下游按自己的节奏重新拉。
+
+## 模板商城（成品工程整包）
+
+启动器（`Tools/Apps/StudioLauncher`）的「模板商城」页签读本仓库的 [`templates.json`](./templates.json)。
+索引里每个条目指向 `templates/` 下的一个 zip（成品工程整包）与 `previews/` 下的预览图；
+`source.url`、`preview` 都是**相对 templates.json 的路径**——远程（GitHub raw）与本地文件两种来源用同一份索引。
+
+| 字段 | 说明 |
+|------|------|
+| `id` / `name` / `version` | 模板标识、显示名、版本 |
+| `engine` / `category` / `tags` | `2d` / `3d`、分类、标签（启动器按它们筛选） |
+| `summary` / `description` | 一句话与详细说明 |
+| `author` / `license` | 来源与许可 |
+| `preview` | 预览图相对路径（可省略） |
+| `source` | `{ "type": "zip", "url": "templates/xxx.zip", "sha256": "…", "size": 字节数 }` |
+
+**上架一个模板**：把成品工程打成 zip（不含 `node_modules`、`dist`、`package-lock.json`、`*.kra`），放进 `templates/`，
+算 sha256 与字节数，在 `templates.json` 加一条，提 PR。安装时启动器会把 `package.json` 的 `name` 与 `vite.config.ts` 的 `port` 改写成目标值。
+
+**安全约定**：模板只当数据解压——启动器不执行包内任何脚本、不自动 `npm install`；安装前校验 sha256、拒绝绝对路径 / `..`、限制大小与条目数。

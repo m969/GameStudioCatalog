@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "note": "QuickGameStudio 模板商城索引（成品工程整包）。source.url 是相对本文件的路径：远程（raw.githubusercontent）与本地文件两种来源都按同一规则解析。",
+  "templates": [
+    {
+      "id": "xiuxian-story",
+      "name": "问心 · 剧情短篇（2D）",
+      "version": "1.0.0",
+      "engine": "2d",
+      "category": "剧情",
+      "tags": [
+        "剧情",
+        "分支",
+        "2D",
+        "短篇"
+      ],
+      "summary": "道心/修为/灵石三条数值驱动的分支剧情，3 个结局；剧本是数据（public/data/story.json），配套 StoryStudio 编辑。",
+      "description": "五层 2D 工程（kernel/present/render/client/server）。含 3 章 14 节点剧本、存档服务端、Krita 背景图。可直接作为叙事类游戏起点。",
+      "author": "QuickGameStudio",
+      "license": "MIT",
+      "preview": "previews/xiuxian-story.png",
+      "source": {
+        "type": "zip",
+        "url": "templates/xiuxian-story.zip",
+        "sha256": "8fa5d8c40410e11f86218fc0b189b981aa1fc52df961ba2e62051af95cbc8857",
+        "size": 800792
+      }
+    },
+    {
+      "id": "tower-defense",
+      "name": "守卫防线 · 塔防（3D）",
+      "version": "1.0.0",
+      "engine": "3d",
+      "category": "塔防",
+      "tags": [
+        "塔防",
+        "3D",
+        "波次"
+      ],
+      "summary": "竖屏 3D 波次防守：敌人沿蛇形路径走向核心，花金币建箭塔/炮塔/冰塔拦截，八波清空即胜。",
+      "description": "五层 3D 工程（three.js 渲染 + 固定步长内核），含路径波次、金币经济、三种防御塔与胜负结算。",
+      "author": "QuickGameStudio",
+      "license": "MIT",
+      "source": {
+        "type": "zip",
+        "url": "templates/tower-defense.zip",
+        "sha256": "b455cd16e71f527d285e07b9e217bd7f704190412e5215657c35f9b61768b3fa",
+        "size": 56348
+      }
+    },
+    {
+      "id": "xiuxian-path",
+      "name": "修仙路 · 冒险（2D）",
+      "version": "1.0.0",
+      "engine": "2d",
+      "category": "冒险",
+      "tags": [
+        "冒险",
+        "2D",
+        "RPG",
+        "FairyGUI"
+      ],
+      "summary": "打坐修炼 + 下山打怪双轨，串起背包 / 属性 / 任务 / 奖励四个系统，FairyGUI 界面，服务端存档。",
+      "description": "五层 2D 工程。含 14 格背包与 3 装备槽、派生属性、5 条任务、统一奖励入口、FairyGUI 界面包（ui/ 管线）。",
+      "author": "QuickGameStudio",
+      "license": "MIT",
+      "source": {
+        "type": "zip",
+        "url": "templates/xiuxian-path.zip",
+        "sha256": "9aa88948e014c317c5abb20f5a008100ff806d5cf63027b364388689068e2687",
+        "size": 74901
+      }
+    }
+  ]
+}
