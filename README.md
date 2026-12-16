@@ -20,12 +20,14 @@ GameStudio 生态的**工具与依赖索引**：这里只放一张表，不放�
 | [**VFXTweens**](https://github.com/m969/VFXTweens) | 库 | 代码 + 缓动组合的特效模板库；Unity 编辑器调参 → 导出 JSON → Three.js 运行时播放 | 冲击环、地面波纹、弧形斩击这类程序化特效 |
 | [**SkillPlayground**](https://github.com/m969/SkillPlayground) | 演示 | 技能特效实验场：一组可运行的 demo 项目，含 17 个技能模板 | 抄视觉与手感；看「一个技能从头到尾长什么样」 |
 | [**Pixel VFX Codex**](https://github.com/888wing/pixel-vfx-codex) | 库 | 138 个像素风特效定义 + 零依赖软件光栅化引擎（3D / 2.5D / 2D 三相机）；可调参、导出 sprite sheet，并复制 Canvas / Three.js / Godot / Unity 的复刻 prompt | 做像素风技能特效时参考视觉、时间轴、色阶与命中反馈；直接借鉴 `engine/pxfx.js` 渲染器与 `fx/*.js` 定义 |
+| [**Pixel-Art-Prototyping-CC0-Collection**](https://github.com/PixelRubro/Pixel-Art-Prototyping-CC0-Collection) | 素材 | CC0 像素角色与原型素材合集：Treasure Hunters 主角 Captain Clown Nose 带剑 / 空手全套动作序列帧（待机、跑、跳、落、受击、死亡、三段攻击、空中攻击、掷剑 + 剑特效）、The Crusty Crew（Crabby / Fierce Tooth / Pink Star）、商船 / 海盗船 / 棕榈岛 / 宝藏 / 陷阱 / 木纸风 UI，附 Aseprite 源文件；另有俯视图块、道具与手柄 UI 图 | 做 2D 像素游戏的角色动作、敌人、场景贴图与原型界面；直接使用 PNG 序列帧或改造 `.aseprite` 源工程 |
 
 几条选型提醒（能省掉重复造轮子）：
 
 - 要做技能 / 连招 / 流程控制 → 先看 **SkillFlow** 的节点类型，别自己写状态机。
 - 要做技能特效 → 先看 **VFXTweens** 已覆盖的范围，再决定自己画。
 - 要做像素风技能特效 → 先看 **Pixel VFX Codex** 的 138 个特效、三相机对照与各引擎 prompt。
+- 要做 2D 像素角色与场景素材 → 先看 **Pixel-Art-Prototyping-CC0-Collection** 的 Treasure Hunters 全套动作与 Aseprite 源文件。
 - 要看「一个技能完整的实现」→ **SkillPlayground** 的 `SkillDemo`。
 - 要做复杂 UI（背包、商店、技能面板）→ 用 **FairyGUI Editor** 排版导出 `.fui`，
   运行时按引擎选：Unity 用 `FairyGUI-unity`、Web 2D 用 `FairyGUI-pixi`。
