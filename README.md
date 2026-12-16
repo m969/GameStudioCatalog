@@ -77,22 +77,9 @@ README 表格      ──看──▶  Packages/README.md 的「能力速查」
 - 依赖方向：下游 → 本仓库 → 各自的源仓库。本仓库不认识任何下游。
 - 本仓库**不存代码副本**，所以也没有「同步上游」这件事；上游变了，下游按自己的节奏重新拉。
 
-## 模板商城（成品工程整包）
+## 模板商城（独立仓库）
 
-启动器（`Tools/Apps/StudioLauncher`）的「模板商城」页签读本仓库的 [`templates.json`](./templates.json)。
-索引里每个条目指向 `templates/` 下的一个 zip（成品工程整包）与 `previews/` 下的预览图；
-`source.url`、`preview` 都是**相对 templates.json 的路径**——远程（GitHub raw）与本地文件两种来源用同一份索引。
-
-| 字段 | 说明 |
-|------|------|
-| `id` / `name` / `version` | 模板标识、显示名、版本 |
-| `engine` / `category` / `tags` | `2d` / `3d`、分类、标签（启动器按它们筛选） |
-| `summary` / `description` | 一句话与详细说明 |
-| `author` / `license` | 来源与许可 |
-| `preview` | 预览图相对路径（可省略） |
-| `source` | `{ "type": "zip", "url": "templates/xxx.zip", "sha256": "…", "size": 字节数 }` |
-
-**上架一个模板**：把成品工程打成 zip（不含 `node_modules`、`dist`、`package-lock.json`、`*.kra`），放进 `templates/`，
-算 sha256 与字节数，在 `templates.json` 加一条，提 PR。安装时启动器会把 `package.json` 的 `name` 与 `vite.config.ts` 的 `port` 改写成目标值。
-
-**安全约定**：模板只当数据解压——启动器不执行包内任何脚本、不自动 `npm install`；安装前校验 sha256、拒绝绝对路径 / `..`、限制大小与条目数。
+启动器（`Tools/Apps/StudioLauncher`）的「模板商城」页签读取独立仓库 [`GameProgramTemplates`](https://github.com/m969/GameProgramTemplates)：
+该仓库存放模板索引 `templates.json`、`templates/*.zip` 模板包与 `previews/` 预览图。
+本仓库只保留工具与依赖索引，不再存放模板包；字段说明、上架流程与安全约定见
+[`GameProgramTemplates` README](https://github.com/m969/GameProgramTemplates/blob/main/README.md)。
